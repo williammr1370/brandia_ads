@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model ImportBatch {
+  id          String   @id @default(cuid())
+  fileName    String
+  sha256      String   @unique
+  rowCount    Int
+  periodStart DateTime
+  periodEnd   DateTime
+  createdAt   DateTime @default(now())
+  spots       Spot[]
+
+  @@index([createdAt])
+}
+
+model Spot {
+  id          String      @id @default(cuid())
+  batchId     String
+  batch       ImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  airDate     DateTime
+  airTime     String
+  duration    String
+  durationSec Int
+  channel     String
+  brand       String
+  product     String
+  track       String
+  artist      String
+  category    String
+  match       String
+  label       String
+  isrc        String
+  country     String
+  city        String
+  crpId       String
+  tag         String
+  bmatid      String
+
+  @@index([batchId, airDate])
+  @@index([channel])
+  @@index([brand])
+}
