@@ -6,15 +6,17 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   const { email, password } = await request.json().catch(() => ({}));
-  const adminEmail = process.env.ADMIN_EMAIL;
-  const hash = process.env.ADMIN_PASSWORD_HASH;
-  if (!adminEmail || !hash) return NextResponse.json({ error: "Falta configurar las credenciales de acceso." }, { status: 503 });
-  const emailOk = typeof email === "string" && email.trim().toLowerCase() === adminEmail.toLowerCase();
-  const passwordOk = typeof password === "string" && await bcrypt.compare(password, hash).catch(() => false);
-  if (!emailOk || !passwordOk) return NextResponse.json({ error: "Correo o contraseña incorrectos." }, { status: 401 });
+  const accounts = [
+    { email: process.env.ADMIN_EMAIL, hash: process.env.ADMIN_PASSWORD_HASH, role: "admin" as const },
+    { email: process.env.VIEWER_EMAIL, hash: process.env.VIEWER_PASSWORD_HASH, role: "viewer" as const },
+  ];
+  if (accounts.some((account) => !account.email || !account.hash)) return NextResponse.json({ error: "Falta configurar las cuentas de administrador y usuario." }, { status: 503 });
+  const account = accounts.find((item) => typeof email === "string" && item.email!.toLowerCase() === email.trim().toLowerCase());
+  const passwordOk = typeof password === "string" && account ? await bcrypt.compare(password, account.hash!).catch(() => false) : false;
+  if (!account || !passwordOk) return NextResponse.json({ error: "Correo o contraseña incorrectos." }, { status: 401 });
   try {
-    const response = NextResponse.json({ email: adminEmail });
-    response.cookies.set(sessionCookieName, await createSession(adminEmail), sessionCookieOptions());
+    const response = NextResponse.json({ email: account.email, role: account.role });
+    response.cookies.set(sessionCookieName, await createSession(account.email!, account.role), sessionCookieOptions());
     return response;
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "No se pudo iniciar sesión." }, { status: 503 });
