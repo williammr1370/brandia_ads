@@ -4,7 +4,7 @@ PeruAds es la v0.1 de monitoreo publicitario radial de Brandia. Permite ingresar
 
 ## Incluye
 
-- Acceso básico de administrador mediante correo y contraseña.
+- Acceso básico con cuentas separadas de administrador y consulta.
 - Importación de archivos `.xlsx` con detección de encabezados en las primeras 25 filas.
 - Persistencia de importaciones y spots en PostgreSQL (Neon).
 - Resumen de spots, marcas, emisoras y tiempo al aire; gráfico diario, ranking de marcas, filtros y tabla paginada.
@@ -17,8 +17,8 @@ El importador reconoce los campos `date`, `time`, `duration`, `channel`, `brand`
 Requisitos: Node.js 20.9 o superior y una base PostgreSQL compatible.
 
 1. Instala dependencias: `npm install`.
-2. Copia `.env.example` a `.env` y configura `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET` y `ADMIN_EMAIL`.
-3. Genera un hash de contraseña con `npm run db:seed-admin` y guarda el resultado en `ADMIN_PASSWORD_HASH`.
+2. Copia `.env.example` a `.env` y configura `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, `ADMIN_EMAIL` y `VIEWER_EMAIL`.
+3. Genera hashes con `npm run db:seed-admin` y guarda uno en `ADMIN_PASSWORD_HASH` y otro en `VIEWER_PASSWORD_HASH`.
 4. Crea el esquema en la base: `npm run db:push`.
 5. Inicia la app: `npm run dev` y abre `http://localhost:3000`.
 
@@ -28,7 +28,7 @@ Requisitos: Node.js 20.9 o superior y una base PostgreSQL compatible.
 
 1. Crea una base PostgreSQL en Neon y copia sus URL pooled y direct.
 2. En Vercel, importa el repositorio `williammr1370/brandia_ads` como una app Next.js.
-3. Configura `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, `ADMIN_EMAIL` y `ADMIN_PASSWORD_HASH` en las variables de entorno de producción y preview según corresponda.
+3. Configura `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `VIEWER_EMAIL` y `VIEWER_PASSWORD_HASH` en las variables de entorno de producción y preview según corresponda.
 4. Ejecuta una vez `npx prisma db push` con las credenciales de producción, por ejemplo desde un entorno local con `.env` apuntando a Neon.
 5. Despliega en Vercel. El comando de build ejecuta `prisma generate` antes de compilar Next.js.
 
@@ -38,10 +38,10 @@ Genera un secreto con `node -e "console.log(require('crypto').randomBytes(32).to
 
 - `/login`: acceso.
 - `/`: panel de monitoreo.
-- `POST /api/import`: importar XLSX (sesión requerida).
-- `GET /api/spots`: leer lotes y spots (sesión requerida).
+- `POST /api/import`: importar XLSX (solo administrador).
+- `GET /api/spots`: leer datos publicados y campos visibles del panel (administrador o consulta).
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`: sesión.
 
 ## Esquema del XLSX
 
-El importador busca una fila que contenga las columnas `date`, `time`, `duration`, `channel`, `brand` y `product`; ignora filas sin fecha y guarda la importación como un lote separado. El archivo original no se conserva después de procesarlo.
+El importador busca una fila que contenga las columnas `date`, `time`, `duration`, `channel`, `brand` y `product`; ignora filas sin fecha y guarda la importación como un lote separado. El archivo original no se conserva después de procesarlo. El administrador puede importar; la cuenta de consulta solo accede a los campos publicados para el panel y no puede cargar ni descargar XLSX.
