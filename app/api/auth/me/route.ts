@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getSessionEmail } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 
 export async function GET() {
-  const email = await getSessionEmail();
-  return NextResponse.json(email ? { email } : { email: null }, { status: email ? 200 : 401 });
+  const user = await getSession();
+  return NextResponse.json(user ?? { email: null, role: null }, { status: user ? 200 : 401 });
 }
