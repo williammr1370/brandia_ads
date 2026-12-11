@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getSessionEmail } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { parseSpotWorkbook } from "@/lib/xlsx";
 
@@ -9,7 +9,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  if (!await getSessionEmail()) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+  const user = await getSession();
+  if (!user) return NextResponse.json({ error: "Inicia sesión para continuar." }, { status: 401 });
+  if (user.role !== "admin") return NextResponse.json({ error: "Solo el administrador puede importar archivos." }, { status: 403 });
   try {
     const form = await request.formData();
     const file = form.get("file");
