@@ -22,3 +22,48 @@
 @media(max-width:700px){.filter-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:9px}.calendar-input{min-width:0;gap:5px;padding:0 6px}.calendar-input input{width:100%;font-size:9px}.filter-separator{display:none}.brand-filter{grid-column:1/-1;width:100%;max-width:none;min-width:0;margin-left:0}}
 @media(max-width:700px){.filter-bar .import-button{grid-column:1/-1;width:100%}}
 
+/* Additional views */
+.sidebar-nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{width:100%;border:0;background:transparent;text-align:left;font-family:inherit}
+.nav-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-item:hover{background:#f0f2ef;color:#414947}
+.nav-item.active:hover{background:#faeee9;color:#c94c32}
+.view-heading{margin:0 0 22px}
+.view-heading h1{font:700 24px Manrope,sans-serif;letter-spacing:-.04em;margin:8px 0 4px}
+.view-heading p{color:#8b928e;margin:0;font-size:12px}
+.campaign-summary{margin-bottom:14px}
+.campaign-table{min-width:850px}
+.campaign-table td strong{color:#4f5853}
+.calendar-panel{padding:20px;margin-bottom:14px}
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.calendar-heading h2{font:700 16px Manrope,sans-serif;margin:0 0 4px;text-transform:capitalize}
+.calendar-heading p{font-size:11px;color:#8b928e;margin:0}
+.calendar-nav{display:flex;gap:7px}
+.calendar-nav button{width:32px;height:32px;display:grid;place-items:center;border:1px solid #e9ece9;border-radius:5px;background:white;color:#66716b}
+.calendar-nav button:disabled{opacity:.4;cursor:default}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;padding:7px 2px;color:#929a95;font:500 10px 'DM Mono',monospace;text-transform:uppercase}
+.calendar-day{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:9px;border:1px solid #edf0ed;border-radius:6px;background:#fff;color:#515a55;text-align:left}
+.calendar-day.has-spots{background:#fbfcfa}
+.calendar-day:hover:not(:disabled){border-color:#dca08e;background:#fdf8f5}
+.calendar-day.is-selected{border-color:var(--accent);box-shadow:0 0 0 1px #dc5c3f1c;background:#fff9f6}
+.calendar-day:disabled{opacity:.38;cursor:default}
+.calendar-day.calendar-spacer{border-color:transparent;background:transparent}
+.calendar-day-number{font:600 11px 'DM Mono',monospace}
+.calendar-day-count{color:#b6533b;font-size:9px;font-weight:600}
+.calendar-emissions{margin-top:14px}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.breakdown-panel,.analytics-summary{padding:19px;min-width:0}
+.breakdown-list{display:flex;flex-direction:column;gap:16px;margin-top:19px}
+.breakdown-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:11px}
+.breakdown-label span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#515a55}
+.breakdown-label strong{flex:0 0 auto;font:10px 'DM Mono',monospace;color:#78817c}
+.breakdown-track{height:5px;border-radius:5px;background:#eff1ee;overflow:hidden}
+.breakdown-track span{display:block;height:100%;border-radius:5px}
+.analytics-metric{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #f0f2f0;color:#77817b;font-size:11px}
+.analytics-metric:first-of-type{margin-top:12px}
+.analytics-metric:last-child{border-bottom:0}
+.analytics-metric strong{color:#37413b;font:700 16px Manrope,sans-serif}
+@media(max-width:1100px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sidebar .nav-item:not(.active){display:flex}.sidebar .nav-item{font-size:0;justify-content:center;padding:12px 0;margin-top:0}.sidebar .nav-item span{display:none}.sidebar .nav-item.active{margin-top:0;padding:12px 0}.analytics-grid{grid-template-columns:1fr}.calendar-panel{padding:13px 10px}.calendar-grid{gap:3px}.calendar-day{min-height:58px;gap:5px;padding:6px 4px}.calendar-day-count{font-size:8px}.calendar-weekday{font-size:8px}.view-heading{margin-bottom:16px}}
+
