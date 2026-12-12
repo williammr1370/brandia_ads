@@ -42,6 +42,10 @@ function duration(value: ExcelJS.CellValue): { label: string; seconds: number } 
   return { label: raw, seconds: 0 };
 }
 
+function isBmatLicenseNotice(value: ExcelJS.CellValue): boolean {
+  return /^CONFIDENTIAL:\\s*this report is property of BMAT Licensing,\\s*S\\.L\\.U\\./i.test(text(value));
+}
+
 export async function parseSpotWorkbook(buffer: Buffer): Promise<SpotInput[]> {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer as never);
@@ -66,10 +70,11 @@ export async function parseSpotWorkbook(buffer: Buffer): Promise<SpotInput[]> {
   const records: SpotInput[] = [];
   for (let index = headerRow + 1; index <= sheet.rowCount; index++) {
     const row = sheet.getRow(index);
-    if (row.cellCount === 0 || !text(cell(row, "date"))) continue;
+    const dateValue = cell(row, "date");
+    if (row.cellCount === 0 || !text(dateValue) || isBmatLicenseNotice(dateValue)) continue;
     const span = duration(cell(row, "duration"));
     records.push({
-      airDate: calendarDate(cell(row, "date")), airTime: timeText(cell(row, "time")),
+      airDate: calendarDate(dateValue), airTime: timeText(cell(row, "time")),
       duration: span.label, durationSec: span.seconds,
       channel: text(cell(row, "channel")), brand: text(cell(row, "brand")), product: text(cell(row, "product")),
       track: text(cell(row, "track")), artist: text(cell(row, "artist")), category: text(cell(row, "category")),
