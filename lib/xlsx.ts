@@ -43,7 +43,7 @@ function duration(value: ExcelJS.CellValue): { label: string; seconds: number } 
 }
 
 function isBmatLicenseNotice(value: ExcelJS.CellValue): boolean {
-  return /^CONFIDENTIAL:\\s*this report is property of BMAT Licensing,\\s*S\\.L\\.U\\./i.test(text(value));
+  return /^CONFIDENTIAL:\s*this report is property of BMAT Licensing,\s*S\.L\.U\./i.test(text(value));
 }
 
 export async function parseSpotWorkbook(buffer: Buffer): Promise<SpotInput[]> {
