@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PeruAds | Monitoreo de radio",
+  title: "PROYECTO MARTE | Monitoreo de radio",
   description: "Monitoreo de publicidad radial para Brandia.",
 };
 
