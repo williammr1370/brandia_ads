@@ -33,10 +33,11 @@ export async function POST(request: Request) {
       }
       return created;
     }, { timeout: 55000 });
-    return NextResponse.json({ batch: { id: batch.id, fileName: batch.fileName, rowCount: batch.rowCount } }, { status: 201 });
+    return NextResponse.json({ batch: { id: batch.id, rowCount: batch.rowCount } }, { status: 201 });
   } catch (error) {
     console.error("Error importando XLSX", error);
     const message = error instanceof Error ? error.message : "No se pudo importar el archivo.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }
+
